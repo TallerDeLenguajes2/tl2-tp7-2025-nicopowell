@@ -3,6 +3,6 @@ public class PresupuestoDetalle
     private Producto producto;
     private int cantidad;
 
-    public Producto Producto { get => producto; }
-    public int Cantidad { get => cantidad; }
+    public Producto Producto { get => producto; set => producto = value; }
+    public int Cantidad { get => cantidad; set => cantidad = value; }
 }

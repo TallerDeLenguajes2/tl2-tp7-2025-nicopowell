@@ -9,7 +9,7 @@ public class ProductoRepository
         conexion.Open();
 
         string sql = @"
-                        INSERT INTO Producto (descripcion, precio) 
+                        INSERT INTO Productos (descripcion, precio) 
                         VALUES (@descripcion, @precio)";
 
         using var comando = new SqliteCommand(sql, conexion);
@@ -28,7 +28,7 @@ public class ProductoRepository
         conexion.Open();
 
         string sql = @"
-                        UPDATE Producto 
+                        UPDATE Productos 
                         SET descripcion = @descripcion, precio = @precio 
                         WHERE idProducto = @idProducto";
 
@@ -51,8 +51,8 @@ public class ProductoRepository
         conexion.Open();
 
         string sql = @"
-                        SELECT idProducto, descripcion, precio
-                        FROM Producto";
+                        SELECT *
+                        FROM Productos";
 
         using var comando = new SqliteCommand(sql, conexion);
 
@@ -79,8 +79,8 @@ public class ProductoRepository
         conexion.Open();
 
         string sql = @"
-                        SELECT idProducto, descripcion, precio
-                        FROM Producto
+                        SELECT *
+                        FROM Productos
                         WHERE idProducto = @idProducto";
 
         using var comando = new SqliteCommand(sql, conexion);
@@ -109,7 +109,7 @@ public class ProductoRepository
         using var conexion = new SqliteConnection(cadenaConexion);
         conexion.Open();
 
-        string sql = @"DELETE FROM Producto WHERE idProducto = @idProducto";
+        string sql = @"DELETE FROM Productos WHERE idProducto = @idProducto";
 
         using var comando = new SqliteCommand(sql, conexion);
 
